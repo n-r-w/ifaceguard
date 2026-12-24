@@ -64,7 +64,6 @@ func TestNewFlagSet_ConfigFlagName(t *testing.T) {
 	assert.Nil(t, fs.Lookup("c"))
 }
 
-//nolint:paralleltest // t.Chdir changes the process-wide working directory.
 func TestRun_FailFastOnPackageErrors(t *testing.T) {
 	tempDir := t.TempDir()
 
@@ -103,7 +102,6 @@ func f() {
 	assert.NotContains(t, output, "analysis skipped due to errors in package")
 }
 
-//nolint:paralleltest // t.Chdir changes the process-wide working directory.
 func TestRun_PrintNoErrorsMessage(t *testing.T) {
 	tempDir := t.TempDir()
 
@@ -142,7 +140,6 @@ func Value() int {
 	assert.Empty(t, stderr.String())
 }
 
-//nolint:paralleltest // t.Chdir changes the process-wide working directory.
 func TestRun_JSONOutputDoesNotPrintNoErrorsMessage(t *testing.T) {
 	tempDir := t.TempDir()
 
